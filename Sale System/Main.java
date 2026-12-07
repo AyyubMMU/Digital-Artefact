@@ -7,5 +7,29 @@ public class Main {
         System.out.println("Please select an option");
         System.out.print("1. View stock levels\n2. Add stock\n3. Remove stock\n4. Place an order\n5. Exit\n");
         int choice = scanner.nextInt();
+
+        switch(choice) {
+            case 1:
+                StockLevel stockLevel = new StockLevel();
+                stockLevel.quantity();
+                break;
+            case 2:
+                StockLevel addStock = new StockLevel();
+                addStock.addStock();
+                break;
+            case 3:
+                StockLevel removeStock = new StockLevel();
+                removeStock.removeStock();
+                break;
+            case 4:
+                System.out.println("Place an order option selected");
+                break;
+            case 5:
+                System.out.println("Exiting the system. Goodbye!");
+                break;
+            default:
+                System.out.println("Invalid choice. Please try again.");
+        }
+        scanner.close();
     }
 }

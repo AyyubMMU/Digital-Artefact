@@ -1,14 +1,14 @@
 import java.util.*;
 
 public class StockLevel{
-    private double[] _itemPrice;
-    private String[] _itemName;
-    private int[] _itemQuantity;
+    private double[] _price;
+    private String[] _name;
+    private int[] _quantity;
 
-    public void StockLevel(){
-        double[] itemPrice = _itemPrice;
-        String[] itemName = _itemName;
-        int[] itemQuantity = _itemQuantity;
+    public StockLevel(){
+        double[] price = _price;
+        String[] name = _name;
+        int[] quantity = _quantity;
     }
     
     public void addStock(){
@@ -18,7 +18,17 @@ public class StockLevel{
         stock.add("Sandwiches");
         stock.add("Sweet stuff");
         stock.add("Cheese pastie");
-        
+
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter an item to add to the stock:");
+        String newItem = scanner.nextLine();
+        stock.add(newItem);
+        scanner.close();
+
+        System.out.println("The following items are now in stock:");
+        for (String item : stock) {
+            System.out.println(item);
+        }
     }
 
     public void quantity() {
@@ -33,28 +43,28 @@ public class StockLevel{
         int cheesePastie = scanner.nextInt();
         scanner.close();
         
-        ArrayList<Integer> stockQuantity = new ArrayList<Integer>();
-        stockQuantity.add(sausageRolls);
-        stockQuantity.add(sandwiches);
-        stockQuantity.add(sweet);
-        stockQuantity.add(cheesePastie);
+        ArrayList<Integer> itemQuantity = new ArrayList<Integer>();
+        itemQuantity.add(sausageRolls);
+        itemQuantity.add(sandwiches);
+        itemQuantity.add(sweet);
+        itemQuantity.add(cheesePastie);
 
-        System.out.println("There is "+ sausageRolls + " sausage rolls");
-        System.out.println("There is "+ sandwiches + " sandwiches");
-        System.out.println("There is "+ sweet + " sweet stuff");
-        System.out.println("There is "+ cheesePastie + " cheese pasties");
+        for (int i = 0; i < itemQuantity.size(); i++) {
+            System.out.println("Item " + (i + 1) + " quantity: " + itemQuantity.get(i));
+        }
     }
 
     public void itemPrice() {
+        StockLevel price = new StockLevel();
+
         double sausageRollPrice = 1.50;
         double sandwichPrice = 2.50;
         double sweetPrice = 1.00;
         double cheesePastiePrice = 1.85;
 
-        System.out.println("The price of a sausage roll is £" + sausageRollPrice);
-        System.out.println("The price of a sandwich is £" + sandwichPrice);
-        System.out.println("The price of sweet stuff is £" + sweetPrice);
-        System.out.println("The price of a cheese pastie is £" + cheesePastiePrice);
+        for (int i = 0; i < 4; i++) {
+            System.out.println("Item " + (i + 1) + " price: £" + (i == 0 ? sausageRollPrice : i == 1 ? sandwichPrice : i == 2 ? sweetPrice : cheesePastiePrice));
+        }
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("Select an item to add to order: ");
@@ -155,6 +165,31 @@ public class StockLevel{
             itemPrice();
         } else {
             System.out.println("Thank you for your order!");
+        }
+        scanner.close();
+    }
+
+    public void removeStock() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Select an item to remove from stock: ");
+        System.out.print("1. Sausage Roll\n2. Sandwiches\n3. Sweet stuff\n4. Cheese pastie\n");
+        int itemChoice = scanner.nextInt();
+
+        switch (itemChoice) {
+            case 1:
+                System.out.println("You have selected to remove sausage rolls from stock.");
+                break;
+            case 2:
+                System.out.println("You have selected to remove sandwiches from stock.");
+                break;
+            case 3:
+                System.out.println("You have selected to remove sweet stuff from stock.");
+                break;
+            case 4:
+                System.out.println("You have selected to remove cheese pasties from stock.");
+                break;
+            default:
+                System.out.println("Invalid selection.");
         }
         scanner.close();
     }
