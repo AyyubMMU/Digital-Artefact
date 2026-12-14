@@ -6,9 +6,9 @@ public class StockLevel{
     private int[] _quantity;
 
     public StockLevel(){
-        double[] price = _price;
-        String[] name = _name;
-        int[] quantity = _quantity;
+        _name = new String[] {"Sausage Roll", "Sandwiches", "Sweet stuff", "Cheese pastie"};
+        _price = new double[] {1.50, 2.50, 1.00, 1.85};
+        _quantity = new int[] {0, 0, 0, 0};
     }
     
     public void addStock(){
@@ -33,37 +33,24 @@ public class StockLevel{
 
     public void quantity() {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("How many sausage rolls are in stock?");
-        int sausageRolls = scanner.nextInt();
-        System.out.println("How many sandwiches are in stock?");
-        int sandwiches = scanner.nextInt();
-        System.out.println("How much sweet stuff is in stock?");
-        int sweet = scanner.nextInt();
-        System.out.println("How many cheese pasties are in stock?");
-        int cheesePastie = scanner.nextInt();
-        scanner.close();
-        
-        ArrayList<Integer> itemQuantity = new ArrayList<Integer>();
-        itemQuantity.add(sausageRolls);
-        itemQuantity.add(sandwiches);
-        itemQuantity.add(sweet);
-        itemQuantity.add(cheesePastie);
+        for (int i = 0; i < _name.length; i++) {
+            System.out.println("How many " + _name[i] + " are in stock?");
+            _quantity[i] = scanner.nextInt();
+            if (_quantity[i] < 0) {
+                System.out.println("Quantity cannot be negative. Please enter a valid quantity.");
+                i--;
+            }
+        }
 
-        for (int i = 0; i < itemQuantity.size(); i++) {
-            System.out.println("Item " + (i + 1) + " quantity: " + itemQuantity.get(i));
+        System.out.println("Current stock levels:");
+        for (int i = 0; i < _name.length; i++) {
+            System.out.println(_name[i] + " - £" + _price[i] + " - quantity: " + _quantity[i]);
         }
     }
 
     public void itemPrice() {
-        StockLevel price = new StockLevel();
-
-        double sausageRollPrice = 1.50;
-        double sandwichPrice = 2.50;
-        double sweetPrice = 1.00;
-        double cheesePastiePrice = 1.85;
-
-        for (int i = 0; i < 4; i++) {
-            System.out.println("Item " + (i + 1) + " price: £" + (i == 0 ? sausageRollPrice : i == 1 ? sandwichPrice : i == 2 ? sweetPrice : cheesePastiePrice));
+        for (int i = 0; i < _name.length; i++) {
+            System.out.println((i + 1) + ". " + _name[i] + " price: £" + _price[i]);
         }
 
         Scanner scanner = new Scanner(System.in);
@@ -72,19 +59,19 @@ public class StockLevel{
 
         switch (itemChoice) {
             case 1:
-                System.out.println("You have selected a sausage roll. The price is £" + sausageRollPrice);
+                System.out.println("You have selected a sausage roll. The price is £" + _price[0]);
                 sausageRollChoice();
                 break;
             case 2:
-                System.out.println("You have selected a sandwich. The price is £" + sandwichPrice);
+                System.out.println("You have selected a sandwich. The price is £" + _price[1]);
                 sandwichChoice();
                 break;
             case 3:
-                System.out.println("You have selected sweet stuff. The price is £" + sweetPrice);
+                System.out.println("You have selected sweet stuff. The price is £" + _price[2]);
                 sweetChoice();
                 break;
             case 4:
-                System.out.println("You have selected a cheese pastie. The price is £" + cheesePastiePrice);
+                System.out.println("You have selected a cheese pastie. The price is £" + _price[3]);
                 cheesePastieChoice();
                 break;
             default:
@@ -97,8 +84,7 @@ public class StockLevel{
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many sausage rolls would you like to order?");
         int sausageRollOrder = scanner.nextInt();
-        double sausageRollPrice = 1.50;
-        double totalPrice = sausageRollOrder * sausageRollPrice;
+        double totalPrice = sausageRollOrder * _price[0];
         System.out.println("The total price for " + sausageRollOrder + " sausage rolls is £" + totalPrice);
 
         System.out.println("Would you like to add another item to your order? (yes/no)");
@@ -107,7 +93,7 @@ public class StockLevel{
         if (addAnotherItem.equalsIgnoreCase("yes")) {
             itemPrice();
         } else {
-            System.out.println("Thank you for your order!");
+            System.out.println("Thank you for your order! Your total is £" + totalPrice);
         }
         scanner.close();
     }
@@ -116,8 +102,7 @@ public class StockLevel{
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many sandwiches would you like to order?");
         int sandwichOrder = scanner.nextInt();
-        double sandwichPrice = 2.50;
-        double totalPrice = sandwichOrder * sandwichPrice;
+        double totalPrice = sandwichOrder * _price[1];
         System.out.println("The total price for " + sandwichOrder + " sandwiches is £" + totalPrice);
 
         System.out.println("Would you like to add another item to your order? (yes/no)");
@@ -135,8 +120,7 @@ public class StockLevel{
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many units of sweet stuff would you like to order?");
         int sweetOrder = scanner.nextInt();
-        double sweetPrice = 1.00;
-        double totalPrice = sweetOrder * sweetPrice;
+        double totalPrice = sweetOrder * _price[2];
         System.out.println("The total price for " + sweetOrder + " units of sweet stuff is £" + totalPrice);
 
         System.out.println("Would you like to add another item to your order? (yes/no)");
@@ -154,8 +138,7 @@ public class StockLevel{
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many cheese pasties would you like to order?");
         int cheesePastieOrder = scanner.nextInt();
-        double cheesePastiePrice = 1.85;
-        double totalPrice = cheesePastieOrder * cheesePastiePrice;
+        double totalPrice = cheesePastieOrder * _price[3];
         System.out.println("The total price for " + cheesePastieOrder + " cheese pasties is £" + totalPrice);
 
         System.out.println("Would you like to add another item to your order? (yes/no)");

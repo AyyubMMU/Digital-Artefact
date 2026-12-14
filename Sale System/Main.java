@@ -22,7 +22,8 @@ public class Main {
                 removeStock.removeStock();
                 break;
             case 4:
-                System.out.println("Place an order option selected");
+                StockLevel placeOrder = new StockLevel();
+                placeOrder.itemPrice();
                 break;
             case 5:
                 System.out.println("Exiting the system. Goodbye!");
