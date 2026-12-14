@@ -40,6 +40,10 @@ public class StockLevel{
                 System.out.println("Quantity cannot be negative. Please enter a valid quantity.");
                 i--;
             }
+            if (_quantity[i] > 1000) {
+                System.out.println("Quantity cannot exceed 1000. Please enter a valid quantity.");
+                i--;
+            }
         }
 
         System.out.println("Current stock levels:");
