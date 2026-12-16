@@ -2,6 +2,7 @@ import java.util.*;
 
 public class Main {
     public static void main(String[] args) {
+        //welcome code for the user to let them know what the system is.
         Scanner scanner = new Scanner(System.in);
         System.out.println("Welcome to the Greggs sale system!");
         System.out.println("Please select an option");
@@ -9,6 +10,7 @@ public class Main {
         int choice = scanner.nextInt();
 
         switch(choice) {
+            //allows user to view stock levels, add stock, remove stock, place an order or exit the system.
             case 1:
                 StockLevel stockLevel = new StockLevel();
                 stockLevel.quantity();

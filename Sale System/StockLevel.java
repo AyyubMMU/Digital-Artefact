@@ -1,17 +1,20 @@
 import java.util.*;
 
 public class StockLevel{
+    //declare the variables for the stock price, name and quantity.
     private double[] _price;
     private String[] _name;
     private int[] _quantity;
 
     public StockLevel(){
+        //use the variables from above and assign them to the items in stock.
         _name = new String[] {"Sausage Roll", "Sandwiches", "Sweet stuff", "Cheese pastie"};
         _price = new double[] {1.50, 2.50, 1.00, 1.85};
         _quantity = new int[] {0, 0, 0, 0};
     }
     
     public void addStock(){
+        //allows user to add a new item to the stock list and displays the updated stock list.
         ArrayList<String> stock = new ArrayList<String>();
 
         stock.add("Sausage Roll");
@@ -32,6 +35,7 @@ public class StockLevel{
     }
 
     public void quantity() {
+        //allows the user to input the quantity of each item in stock and displays the current stock levels.
         Scanner scanner = new Scanner(System.in);
         for (int i = 0; i < _name.length; i++) {
             System.out.println("How many " + _name[i] + " are in stock?");
@@ -53,6 +57,7 @@ public class StockLevel{
     }
 
     public void itemPrice() {
+        //allows the user to select an item from the stock list and displays the price of the selected item.
         for (int i = 0; i < _name.length; i++) {
             System.out.println((i + 1) + ". " + _name[i] + " price: £" + _price[i]);
         }
@@ -85,6 +90,7 @@ public class StockLevel{
     }
 
     public void sausageRollChoice() {
+        //allows the user to input the quantity of sausage rolls they would like and displays the total price for the order.
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many sausage rolls would you like to order?");
         int sausageRollOrder = scanner.nextInt();
@@ -103,6 +109,7 @@ public class StockLevel{
     }
 
     public void sandwichChoice() {
+        //allows the user to input the quantity of sandwiches they would like and displays the total price for the order.
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many sandwiches would you like to order?");
         int sandwichOrder = scanner.nextInt();
@@ -121,6 +128,7 @@ public class StockLevel{
     }
 
     public void sweetChoice() {
+        //allows the user to input the quantity of sweet stuff they would like and displays the total price for the order.
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many units of sweet stuff would you like to order?");
         int sweetOrder = scanner.nextInt();
@@ -139,6 +147,7 @@ public class StockLevel{
     }
 
     public void cheesePastieChoice() {
+        //allows the user to input the quantity of cheese pasties they would like and displays the total price for the order.
         Scanner scanner = new Scanner(System.in);
         System.out.println("How many cheese pasties would you like to order?");
         int cheesePastieOrder = scanner.nextInt();
@@ -157,6 +166,7 @@ public class StockLevel{
     }
 
     public void removeStock() {
+        //allows the user to select an item from the stock list and removes it from the stock list.
         Scanner scanner = new Scanner(System.in);
         System.out.println("Select an item to remove from stock: ");
         System.out.print("1. Sausage Roll\n2. Sandwiches\n3. Sweet stuff\n4. Cheese pastie\n");
